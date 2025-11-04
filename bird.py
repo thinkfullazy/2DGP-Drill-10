@@ -7,7 +7,7 @@ class Bird:
             Bird.image = load_image('bird_animation.png')
     frame = 0
     def draw(self):
-        Bird.image.clip_draw(self.frame % 5*182, (2 - self.frame // 5) *166  , 182, 166, 400, 300)
+        Bird.image.clip_draw(self.frame % 5*182, (2 - self.frame // 5) *167  , 182, 167, 400, 300)
     def update(self):
         self.frame = (self.frame +1) % 14
 
