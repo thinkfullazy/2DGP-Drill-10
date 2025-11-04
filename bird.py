@@ -13,11 +13,11 @@ FLY_SPEED_PPS = (FLY_SPEED_MPS * PIXEL_PER_METER)
 
 class Bird:
     image = None
-    def __init__(self):
+    def __init__(self, x=400, y=300):
         if Bird.image == None:
             Bird.image = load_image('bird_animation.png')
-        self.x = 400
-        self.y = 300
+        self.x = x
+        self.y = y
         self.velocity = FLY_SPEED_PPS
         self.direction = 1
     frame = 0
