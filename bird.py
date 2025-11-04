@@ -22,7 +22,10 @@ class Bird:
         self.direction = 1
     frame = 0
     def draw(self):
-        Bird.image.clip_draw(int(self.frame) % 5*182, (2 - int(self.frame) // 5) *167  , 182, 167, self.x, self.y)
+        if self.direction == 1:
+            self.image.clip_draw(int(self.frame) % 5*182, (2 - int(self.frame) // 5) *167, 182, 167, self.x, self.y)
+        else:
+            self.image.clip_composite_draw(int(self.frame) % 5*182, (2 - int(self.frame) // 5) *167  , 182, 167, 0, 'h', self.x, self.y, 182, 167)
     def update(self):
         self.frame = (self.frame + FPA * APT * game_framework.frame_time) % 14
         self.x += self.direction * self.velocity * game_framework.frame_time
